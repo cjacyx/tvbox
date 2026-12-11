@@ -1,0 +1,17 @@
+{
+  "name": "我的影视仓库",
+  "urls": [
+    {
+      "name": "① 我的五源·纯采集最稳",
+      "url": "https://cdn.jsdelivr.net/gh/cjacyx/tvbox@main/tvbox.json"
+    },
+    {
+      "name": "② 饭太硬·50源",
+      "url": "https://qist.wyfc.qzz.io/fty.json"
+    },
+    {
+      "name": "③ 王二小·97源",
+      "url": "https://9280.kstore.vip/newwex.json"
+    }
+  ]
+}
