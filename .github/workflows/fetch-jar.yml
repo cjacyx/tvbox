@@ -1,0 +1,29 @@
+name: fetch-spider-jar
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-jar.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下载并校验 spider jar
+        run: |
+          mkdir -p jar
+          curl -sSL --retry 3 --max-time 120 -o jar/fan.txt https://qist.wyfc.qzz.io/jar/fan.txt
+          echo "大小: $(stat -c%s jar/fan.txt) 字节"
+          echo "MD5: $(md5sum jar/fan.txt | awk '{print $1}')"
+          test "$(md5sum jar/fan.txt | awk '{print $1}')" = "260ed9feb9da3e76147be7ee9e017005"
+      - name: 提交到仓库
+        run: |
+          git config user.name "jar-sync-bot"
+          git config user.email "jar-sync-bot@users.noreply.github.com"
+          git add jar/fan.txt
+          git diff --cached --quiet && echo "无变化" || git commit -m "同步饭太硬 spider jar"
+          git push
